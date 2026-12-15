@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Food — Gahez Food Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand">GAHEZ</a>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="meals.html">Menu</a></li>
+          <li><a href="manage.html">Manage</a></li>
+          <li><a href="orders.html" class="active">Orders</a></li>
+        </ul>
+        <div class="header-actions">
+          <button id="theme-toggle" class="btn btn-theme" type="button">Dark Mode</button>
+          <a href="meals.html" class="btn btn-primary">Browse Menu</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page-header">
+        <span class="eyebrow">Fast Delivery</span>
+        <h1>Place a Delivery Order</h1>
+        <p>Choose your meal and enter your delivery details. Orders are saved directly to MongoDB.</p>
+      </div>
+
+      <div id="order-status" class="status-msg"></div>
+
+      <div class="two-col">
+        <!-- Left: Create Order Form -->
+        <section class="panel">
+          <h2>New Order</h2>
+          <form id="order-form">
+            <div class="form-group">
+              <label for="customerName">Your Name *</label>
+              <input id="customerName" type="text" placeholder="e.g. Amr Mohamed" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input id="phone" type="tel" placeholder="e.g. 01012345678" required />
+            </div>
+
+            <div class="form-group">
+              <label for="address">Delivery Address *</label>
+              <input id="address" type="text" placeholder="Street, Building, District, Alexandria" required />
+            </div>
+
+            <div class="form-group">
+              <label for="mealSelect">Select Meal *</label>
+              <select id="mealSelect" required>
+                <option value="">Loading meals...</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="quantity">Quantity *</label>
+              <input id="quantity" type="number" min="1" value="1" required />
+            </div>
+
+            <div class="total-box">
+              <span>Total Price</span>
+              <span id="total-display">0 EGP</span>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Order Notes (Optional)</label>
+              <textarea id="notes" placeholder="Extra sauce, no onions, ring the bell..."></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit" style="width: 100%">
+              Confirm Delivery Order
+            </button>
+          </form>
+        </section>
+
+        <!-- Right: Recent Orders List -->
+        <section class="panel">
+          <h2>Recent Orders</h2>
+          <div id="orders-list" class="orders-list">
+            <p>Loading orders...</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      &copy; 2026 Gahez Food Delivery — Alexandria, Egypt. All Rights Reserved.
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/orders.js"></script>
+  </body>
+</html>

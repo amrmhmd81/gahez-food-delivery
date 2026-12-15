@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meal Details — Gahez Food Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand">GAHEZ</a>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="meals.html" class="active">Menu</a></li>
+          <li><a href="manage.html">Manage</a></li>
+          <li><a href="orders.html">Orders</a></li>
+        </ul>
+        <div class="header-actions">
+          <button id="theme-toggle" class="btn btn-theme" type="button">Dark Mode</button>
+          <a href="orders.html" class="btn btn-primary">Order Now</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div style="margin-bottom: 20px">
+        <a href="meals.html" class="btn btn-outline btn-sm">&larr; Back to Menu</a>
+      </div>
+
+      <div id="meal-details">
+        <p>Loading meal details...</p>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      &copy; 2026 Gahez Food Delivery — Alexandria, Egypt. All Rights Reserved.
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/meal.js"></script>
+  </body>
+</html>

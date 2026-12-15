@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu — Gahez Food Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand">GAHEZ</a>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="meals.html" class="active">Menu</a></li>
+          <li><a href="manage.html">Manage</a></li>
+          <li><a href="orders.html">Orders</a></li>
+        </ul>
+        <div class="header-actions">
+          <button id="theme-toggle" class="btn btn-theme" type="button">Dark Mode</button>
+          <a href="orders.html" class="btn btn-primary">Order Now</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page-header">
+        <span class="eyebrow">Our Menu</span>
+        <h1>Explore Freshly Prepared Meals</h1>
+        <p>Filter by category and pick your favorite dish for fast delivery.</p>
+      </div>
+
+      <div id="filter-bar" class="filter-bar">
+        <button class="filter-btn active" data-category="All" type="button">All</button>
+        <button class="filter-btn" data-category="Burgers" type="button">Burgers</button>
+        <button class="filter-btn" data-category="Pizza" type="button">Pizza</button>
+        <button class="filter-btn" data-category="Grills" type="button">Grills</button>
+        <button class="filter-btn" data-category="Pasta" type="button">Pasta</button>
+        <button class="filter-btn" data-category="Desserts" type="button">Desserts</button>
+      </div>
+
+      <div id="meals-grid" class="meals-grid">
+        <p>Loading meals...</p>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      &copy; 2026 Gahez Food Delivery — Alexandria, Egypt. All Rights Reserved.
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/meals.js"></script>
+  </body>
+</html>

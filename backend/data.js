@@ -1,0 +1,148 @@
+const meals = [
+  {
+    name: "Classic Smash Burger",
+    category: "Burgers",
+    price: 185,
+    restaurant: "Gahez Burger Lab",
+    prepTime: "20 mins",
+    description:
+      "Double seared beef patties with melted aged cheddar, caramelized onions, crisp lettuce, and house smokey sauce on a toasted brioche bun.",
+    image: "images/meal-burger.jpg",
+    rating: 4.9,
+    featured: true,
+  },
+  {
+    name: "Wood-Fired Margherita",
+    category: "Pizza",
+    price: 210,
+    restaurant: "Napoli Express",
+    prepTime: "25 mins",
+    description:
+      "Hand-stretched sourdough crust topped with San Marzano tomato sauce, fresh buffalo mozzarella, sweet basil leaves, and extra-virgin olive oil.",
+    image: "images/meal-pizza.jpg",
+    rating: 4.8,
+    featured: true,
+  },
+  {
+    name: "Charcoal Mixed Grill",
+    category: "Grills",
+    price: 320,
+    restaurant: "Al-Mashawy House",
+    prepTime: "30 mins",
+    description:
+      "Juicy marinated shish tawook, spiced beef kofta, and grilled lamb skewers served with saffron rice, roasted tomatoes, and garlic dip.",
+    image: "images/meal-shawarma.jpg",
+    rating: 4.9,
+    featured: false,
+  },
+  {
+    name: "Creamy Chicken Alfredo",
+    category: "Pasta",
+    price: 195,
+    restaurant: "Pasta & Co.",
+    prepTime: "22 mins",
+    description:
+      "Silky fettuccine tossed in rich parmesan cream sauce with herb-grilled chicken breast, sauteed mushrooms, and cracked black pepper.",
+    image: "images/meal-pasta.jpg",
+    rating: 4.7,
+    featured: true,
+  },
+  {
+    name: "Crispy Zinger Burger",
+    category: "Burgers",
+    price: 165,
+    restaurant: "Gahez Burger Lab",
+    prepTime: "18 mins",
+    description:
+      "Golden crunchy spiced chicken fillet with coleslaw, melted cheddar slice, pickles, and spicy mayo inside a warm sesame bun.",
+    image: "images/meal-chicken.jpg",
+    rating: 4.8,
+    featured: false,
+  },
+  {
+    name: "Royal Chicken Shawarma",
+    category: "Grills",
+    price: 145,
+    restaurant: "Sham Kitchen",
+    prepTime: "15 mins",
+    description:
+      "Slow-roasted spiced chicken slices wrapped in toasted saj bread with rich toum garlic sauce, crispy fries, and tangy pickled turnips.",
+    image: "images/meal-shawarma.jpg",
+    rating: 4.9,
+    featured: false,
+  },
+  {
+    name: "Spicy Pepperoni Pizza",
+    category: "Pizza",
+    price: 245,
+    restaurant: "Napoli Express",
+    prepTime: "25 mins",
+    description:
+      "Crispy stone-baked dough loaded with mozzarella, beef pepperoni, sliced jalapenos, oregano, and a drizzle of hot chili honey.",
+    image: "images/meal-pizza.jpg",
+    rating: 4.8,
+    featured: false,
+  },
+  {
+    name: "Smokey BBQ Beef Burger",
+    category: "Burgers",
+    price: 205,
+    restaurant: "Gahez Burger Lab",
+    prepTime: "20 mins",
+    description:
+      "Flame-grilled Angus beef patty topped with crispy onion rings, smoked beef bacon, cheddar cheese, and tangy hickory BBQ glaze.",
+    image: "images/meal-burger.jpg",
+    rating: 4.7,
+    featured: false,
+  },
+  {
+    name: "Penne Arrabbiata Grill",
+    category: "Pasta",
+    price: 175,
+    restaurant: "Pasta & Co.",
+    prepTime: "20 mins",
+    description:
+      "Al dente penne coated in zesty garlic-chili tomato sauce with grilled rosemary chicken strips and freshly grated parmesan.",
+    image: "images/meal-pasta.jpg",
+    rating: 4.6,
+    featured: false,
+  },
+  {
+    name: "Shish Tawook Platter",
+    category: "Grills",
+    price: 230,
+    restaurant: "Al-Mashawy House",
+    prepTime: "25 mins",
+    description:
+      "Tender yogurt-marinated chicken cubes grilled over hot charcoal, served with grilled peppers, warm pita bread, and tahini salad.",
+    image: "images/meal-shawarma.jpg",
+    rating: 4.8,
+    featured: false,
+  },
+  {
+    name: "Lotus Biscoff Cheesecake",
+    category: "Desserts",
+    price: 120,
+    restaurant: "Sweet Cravings",
+    prepTime: "12 mins",
+    description:
+      "Velvety baked cheesecake over a spiced caramelized biscuit crust, crowned with warm melted Lotus Biscoff spread and cookie crumble.",
+    image: "images/meal-dessert.jpg",
+    rating: 4.9,
+    featured: true,
+  },
+  {
+    name: "Molten Chocolate Fondant",
+    category: "Desserts",
+    price: 115,
+    restaurant: "Sweet Cravings",
+    prepTime: "15 mins",
+    description:
+      "Warm Belgian dark chocolate cake with a rich gooey lava center, dusted with cocoa and paired with a scoop of vanilla bean cream.",
+    image: "images/meal-dessert.jpg",
+    rating: 4.9,
+    featured: false,
+  },
+];
+
+module.exports = meals;

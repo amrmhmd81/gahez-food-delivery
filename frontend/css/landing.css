@@ -1,0 +1,886 @@
+/* ===================================================
+   Gahez Landing Page - Exact Figma Design (1280x4888)
+   Supports Light Theme (default) and Dark Theme
+   =================================================== */
+
+:root {
+  --bg-page: #ffffff;
+  --bg-surface: #eeeeee;
+  --bg-testimonial: #f1f1f1;
+  --bg-cta: #e2e2e2;
+  --text-main: #1a1a1a;
+  --text-body: #333333;
+  --text-muted: #666666;
+  --gold: #e5b552;
+  --star: #f5a623;
+  --circle-btn-bg: #111111;
+  --circle-btn-fg: #ffffff;
+  --google-bg: #111111;
+  --dot-inactive: #c4c4c4;
+  --dot-active: #1a1a1a;
+  --line-color: #222222;
+  --indicator-color: #111111;
+  --area-title: #8d9199;
+  --cta-btn-bg: #1e1e1e;
+  --cta-btn-text: #ffffff;
+}
+
+[data-theme="dark"] {
+  --bg-page: #22262e;
+  --bg-surface: #343840;
+  --bg-testimonial: #5b5e64;
+  --bg-cta: #343840;
+  --text-main: #ffffff;
+  --text-body: #dcdfe5;
+  --text-muted: #b8bec8;
+  --circle-btn-bg: #ffffff;
+  --circle-btn-fg: #1a1a1a;
+  --google-bg: #ffffff;
+  --dot-inactive: #5e626a;
+  --dot-active: #ffffff;
+  --line-color: #9ea3ac;
+  --indicator-color: #ffffff;
+  --area-title: #ffffff;
+  --cta-btn-bg: #ffffff;
+  --cta-btn-text: #1a1a1a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: "Poppins", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Exact Figma Frame: 1280 x 4888 */
+.page-frame {
+  width: 1280px;
+  height: 4888px;
+  margin: 0 auto;
+  background-color: var(--bg-page);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating Light/Dark Switcher (outside Figma frame flow) */
+.theme-toggle-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 94px;
+  z-index: 999;
+  padding: 10px 18px;
+  border: 1px solid var(--gold);
+  background-color: #1c2329;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--gold);
+  color: #1a1a1a;
+}
+
+.eyebrow {
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+}
+
+/* ===================================================
+   Section 1: Hero & Overlay Navbar (y: 0 -> 792)
+   =================================================== */
+.hero {
+  width: 1280px;
+  height: 792px;
+  position: relative;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.45)),
+    url("../images/hero.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+}
+
+.navbar {
+  height: 134px;
+  margin: 0 72px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  color: #ffffff;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 50px;
+}
+
+.nav-links a {
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  color: #ffffff;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-btn {
+  width: 116px;
+  height: 45px;
+  background-color: #ffffff;
+  color: #111111;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-btn:hover {
+  background-color: var(--gold);
+}
+
+.hero-content {
+  text-align: center;
+  margin-top: 192px;
+  padding: 0 72px;
+}
+
+.hero-content h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.22;
+  color: #ffffff;
+}
+
+.hero-content p {
+  font-size: 19px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 22px;
+}
+
+.scroll-down {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  transform: translateX(-50%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===================================================
+   Section 2: About Us (y: 792 -> 1262, height: 470)
+   =================================================== */
+.about-section {
+  height: 470px;
+  padding: 100px 72px 0 72px;
+  display: grid;
+  grid-template-columns: 205px 310px 1fr;
+  column-gap: 48px;
+  align-items: start;
+}
+
+.exp-badge {
+  width: 192px;
+  height: 104px;
+  margin-top: 14px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* Open gold bracket frame matching Figma */
+.exp-badge::before,
+.exp-badge::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 62px;
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  pointer-events: none;
+}
+
+.exp-badge::before {
+  left: 0;
+  border-left: 2px solid var(--gold);
+}
+
+.exp-badge::after {
+  right: 0;
+  border-right: 2px solid var(--gold);
+}
+
+.exp-number {
+  font-family: "Poppins", sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.exp-label {
+  font-family: "Playfair Display", serif;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--text-main);
+}
+
+.about-heading h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.32;
+  margin-top: 14px;
+  color: var(--text-main);
+}
+
+.about-text {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--text-body);
+}
+
+/* ===================================================
+   Section 3: Featured Meals Grid (y: 1262 -> 1632, height: 370)
+   Loaded dynamically from GET /api/meals
+   =================================================== */
+.featured-section {
+  height: 370px;
+  padding: 0 72px;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 256px);
+  justify-content: space-between;
+  height: 370px;
+}
+
+.feature-card {
+  width: 256px;
+  height: 370px;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background-color: #1c2329;
+}
+
+.feature-card img {
+  width: 256px;
+  height: 370px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.feature-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.34);
+}
+
+.feature-card-title {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.feature-card:hover img {
+  transform: scale(1.05);
+}
+
+.loading-note {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* ===================================================
+   Section 4: Our Services (y: 1632 -> 2494, height: 862)
+   =================================================== */
+.services-section {
+  height: 862px;
+  padding: 120px 72px 0 72px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 36px;
+  row-gap: 64px;
+}
+
+.services-intro h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.38;
+  margin-top: 14px;
+  color: var(--text-main);
+}
+
+.service-item {
+  text-align: center;
+}
+
+.service-icon {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 12px auto;
+  color: var(--gold);
+}
+
+.service-item h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text-main);
+}
+
+.service-item p {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 230px;
+  margin: 0 auto;
+}
+
+/* ===================================================
+   Section 5: Why Choose Us / FAQ (y: 2494 -> 2932, height: 438)
+   =================================================== */
+.why-section {
+  height: 438px;
+  padding: 0 72px;
+  display: grid;
+  grid-template-columns: 472px 1fr;
+  column-gap: 46px;
+  align-items: start;
+}
+
+.why-photo-wrap {
+  width: 472px;
+  height: 438px;
+  position: relative;
+  overflow: hidden;
+}
+
+.why-photo-wrap img {
+  width: 472px;
+  height: 438px;
+  object-fit: cover;
+  display: block;
+}
+
+.laurel-badge {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 56px;
+  height: 56px;
+  opacity: 0.85;
+}
+
+.why-content h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 10px 0 24px 0;
+  color: var(--text-main);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-item {
+  background-color: var(--bg-surface);
+}
+
+.faq-question {
+  width: 100%;
+  height: 52px;
+  padding: 0 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+}
+
+.faq-chevron {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s;
+}
+
+.faq-item.open .faq-chevron {
+  transform: rotate(-90deg);
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 20px 18px 20px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.faq-item.open .faq-answer {
+  display: block;
+}
+
+/* ===================================================
+   Section 6: Testimonials (y: 2932 -> 3515, height: 583)
+   =================================================== */
+.testimonials-section {
+  height: 583px;
+  padding: 118px 72px 0 72px;
+}
+
+.testimonials-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.testimonials-header h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 10px;
+  color: var(--text-main);
+}
+
+.slider-arrows {
+  display: flex;
+  gap: 12px;
+}
+
+.arrow-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--circle-btn-bg);
+  color: var(--circle-btn-fg);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 548px);
+  justify-content: space-between;
+}
+
+.testimonial-card {
+  width: 548px;
+  height: 232px;
+  background-color: var(--bg-testimonial);
+  padding: 28px 30px;
+  position: relative;
+}
+
+.testimonial-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.testimonial-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+}
+
+.testimonial-name {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.testimonial-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.testimonial-meta strong {
+  color: var(--text-main);
+}
+
+.testimonial-stars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.stars {
+  color: var(--star);
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.review-time {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.google-badge {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--google-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.testimonial-quote {
+  margin-top: 20px;
+  margin-left: 86px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+.pagination-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 38px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--dot-inactive);
+  cursor: pointer;
+}
+
+.dot.active {
+  width: 34px;
+  border-radius: 99px;
+  background-color: var(--dot-active);
+}
+
+/* ===================================================
+   Section 7: Service Areas (y: 3515 -> 4450, height: 935)
+   =================================================== */
+.areas-section {
+  height: 935px;
+  position: relative;
+  overflow: hidden;
+}
+
+.areas-header {
+  padding: 0 72px;
+}
+
+.areas-header h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 10px 0 14px 0;
+  color: var(--text-main);
+}
+
+.areas-header p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-body);
+  max-width: 960px;
+}
+
+.areas-showcase {
+  position: relative;
+  height: 760px;
+  margin-top: 24px;
+}
+
+.area-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 472px;
+  height: 1px;
+  background-color: var(--line-color);
+  z-index: 1;
+}
+
+.area-indicator {
+  position: absolute;
+  left: 306px;
+  top: 469px;
+  width: 30px;
+  height: 6px;
+  background-color: var(--indicator-color);
+  z-index: 2;
+}
+
+.area-peek-left {
+  position: absolute;
+  left: 0;
+  top: 312px;
+  width: 108px;
+  height: 325px;
+  object-fit: cover;
+  z-index: 2;
+}
+
+.area-peek-right {
+  position: absolute;
+  right: 0;
+  top: 150px;
+  width: 108px;
+  height: 474px;
+  object-fit: cover;
+  z-index: 2;
+}
+
+.area-main-photo {
+  position: absolute;
+  left: 398px;
+  top: 90px;
+  width: 662px;
+  height: 478px;
+  object-fit: cover;
+  z-index: 2;
+}
+
+.area-city-title {
+  position: absolute;
+  left: 256px;
+  top: 215px;
+  z-index: 3;
+  font-family: "Playfair Display", serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--area-title);
+}
+
+.area-find-label {
+  position: absolute;
+  left: 162px;
+  top: 535px;
+  z-index: 2;
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #8d9199;
+}
+
+/* ===================================================
+   Section 8: Pre-Footer CTA Banner (y: 4450 -> 4622, height: 172)
+   =================================================== */
+.cta-banner {
+  width: 1056px;
+  height: 172px;
+  margin: 0 auto;
+  padding: 0 56px;
+  background-color: var(--bg-cta);
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cta-banner p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-main);
+  max-width: 560px;
+}
+
+.cta-btn {
+  width: 314px;
+  height: 46px;
+  background-color: var(--cta-btn-bg);
+  color: var(--cta-btn-text);
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta-btn:hover {
+  opacity: 0.9;
+}
+
+/* ===================================================
+   Section 9: Footer (y: 4622 -> 4888, height: 266)
+   Exact Figma style: White upper area + #1C2329 bar
+   =================================================== */
+.site-footer {
+  height: 266px;
+}
+
+.footer-top {
+  height: 183px;
+  background-color: #ffffff;
+  color: #222222;
+  padding: 0 72px;
+  display: grid;
+  grid-template-columns: 220px 150px 170px 260px 1fr;
+  align-items: center;
+}
+
+.footer-logo {
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  color: #222222;
+}
+
+.footer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 13.5px;
+  color: #333333;
+}
+
+.footer-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-list li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background-color: #222222;
+  flex-shrink: 0;
+}
+
+.footer-list a:hover {
+  color: var(--gold);
+}
+
+.footer-contact h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 14px;
+}
+
+.footer-contact p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #333333;
+  margin-bottom: 12px;
+}
+
+.footer-bottom {
+  height: 83px;
+  background-color: #1c2329;
+  color: #e5e7eb;
+  padding: 0 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #1c2329;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.social-circle:hover {
+  background-color: var(--gold);
+}

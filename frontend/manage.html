@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Menu — Gahez Food Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand">GAHEZ</a>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="meals.html">Menu</a></li>
+          <li><a href="manage.html" class="active">Manage</a></li>
+          <li><a href="orders.html">Orders</a></li>
+        </ul>
+        <div class="header-actions">
+          <button id="theme-toggle" class="btn btn-theme" type="button">Dark Mode</button>
+          <a href="orders.html" class="btn btn-primary">Order Now</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page-header">
+        <span class="eyebrow">Admin Dashboard</span>
+        <h1>Manage Gahez Menu</h1>
+        <p>Add new meals, edit existing items, or delete meals directly in MongoDB.</p>
+      </div>
+
+      <div id="status-msg" class="status-msg"></div>
+
+      <section class="panel" style="margin-bottom: 28px">
+        <h2 id="form-title">Add a New Meal</h2>
+
+        <form id="meal-form">
+          <input type="hidden" id="meal-id" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Meal Name *</label>
+              <input id="name" type="text" placeholder="e.g. Double Cheese Burger" required />
+            </div>
+
+            <div class="form-group">
+              <label for="category">Category *</label>
+              <select id="category" required>
+                <option value="Burgers">Burgers</option>
+                <option value="Pizza">Pizza</option>
+                <option value="Grills">Grills</option>
+                <option value="Pasta">Pasta</option>
+                <option value="Desserts">Desserts</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="price">Price (EGP) *</label>
+              <input id="price" type="number" min="1" placeholder="180" required />
+            </div>
+
+            <div class="form-group">
+              <label for="restaurant">Restaurant / Kitchen *</label>
+              <input id="restaurant" type="text" placeholder="e.g. Gahez Burger Lab" required />
+            </div>
+
+            <div class="form-group">
+              <label for="prepTime">Prep Time *</label>
+              <input id="prepTime" type="text" placeholder="e.g. 20 mins" required />
+            </div>
+
+            <div class="form-group">
+              <label for="image">Meal Photo *</label>
+              <select id="image" required>
+                <option value="images/meal-burger.jpg">Burger Photo</option>
+                <option value="images/meal-pizza.jpg">Pizza Photo</option>
+                <option value="images/meal-shawarma.jpg">Grills / Shawarma Photo</option>
+                <option value="images/meal-pasta.jpg">Pasta Photo</option>
+                <option value="images/meal-chicken.jpg">Crispy Chicken Photo</option>
+                <option value="images/meal-dessert.jpg">Dessert Photo</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="description">Description *</label>
+              <textarea id="description" placeholder="Short appetizing description..." required></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label class="checkbox-row">
+                <input id="featured" type="checkbox" />
+                <span>Show in Featured section on Home page</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="submit-btn" class="btn btn-primary" type="submit">Add Meal</button>
+            <button id="cancel-btn" class="btn btn-outline" type="button" style="display: none">
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>All Menu Items</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Restaurant</th>
+                <th>Price</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="meals-table-body">
+              <tr>
+                <td colspan="6">Loading meals...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      &copy; 2026 Gahez Food Delivery — Alexandria, Egypt. All Rights Reserved.
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/manage.js"></script>
+  </body>
+</html>

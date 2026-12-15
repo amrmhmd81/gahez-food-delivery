@@ -1,0 +1,535 @@
+/* ===================================================
+   Gahez Inner Pages Styles (Menu, Details, Manage, Orders)
+   Clean, beginner-friendly CSS with Light & Dark themes
+   =================================================== */
+
+:root {
+  --bg: #f8f8f6;
+  --surface: #ffffff;
+  --surface-alt: #f1f1ef;
+  --border: #e2e2df;
+  --text: #1a1a1a;
+  --text-muted: #5f6368;
+  --gold: #e5b552;
+  --dark: #1c2329;
+  --danger: #c62828;
+  --success: #2e7d32;
+}
+
+[data-theme="dark"] {
+  --bg: #22262e;
+  --surface: #2d313a;
+  --surface-alt: #343840;
+  --border: #434852;
+  --text: #ffffff;
+  --text-muted: #c2c6ce;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Header / Navbar */
+.site-header {
+  background-color: var(--dark);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.header-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  letter-spacing: 1.5px;
+  color: #ffffff;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-menu a {
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  color: #e5e7eb;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: var(--gold);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background-color: var(--gold);
+  color: #1a1a1a;
+}
+
+.btn-dark {
+  background-color: var(--dark);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .btn-dark {
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-theme {
+  background-color: transparent;
+  border: 1px solid var(--gold);
+  color: #ffffff;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.btn-danger {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+/* Main Container */
+.container {
+  max-width: 1160px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+  flex: 1;
+}
+
+.page-header {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.page-header h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  line-height: 1.25;
+}
+
+.page-header p {
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* Filter Bar (Menu page) */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.filter-btn {
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+/* Meals Grid */
+.meals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.meal-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.meal-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+.meal-card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.meal-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.category-tag {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.meal-card h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.meal-restaurant {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.meal-price {
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: auto;
+  margin-bottom: 14px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.card-actions .btn {
+  flex: 1;
+}
+
+/* Details Page */
+.details-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  gap: 32px;
+  overflow: hidden;
+}
+
+.details-card img {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  object-fit: cover;
+  display: block;
+}
+
+.details-info {
+  padding: 32px 32px 32px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.details-info h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+  margin: 8px 0 12px;
+}
+
+.details-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.details-badges span {
+  background-color: var(--surface-alt);
+  padding: 6px 12px;
+}
+
+.details-desc {
+  color: var(--text-muted);
+  margin-bottom: 22px;
+  font-size: 15px;
+}
+
+.details-price {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+
+/* Panels & Forms (Manage & Orders) */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 24px;
+}
+
+.panel h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+}
+
+textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.checkbox-row input {
+  width: auto;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.status-msg {
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  display: none;
+}
+
+.status-msg.success {
+  display: block;
+  background-color: rgba(46, 125, 50, 0.14);
+  border-left: 4px solid var(--success);
+}
+
+.status-msg.error {
+  display: block;
+  background-color: rgba(198, 40, 40, 0.14);
+  border-left: 4px solid var(--danger);
+}
+
+/* Table (Manage page) */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  background-color: var(--surface-alt);
+  font-weight: 600;
+}
+
+.table-thumb {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  display: block;
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Orders List */
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.order-card {
+  background-color: var(--surface-alt);
+  border-left: 4px solid var(--gold);
+  padding: 16px;
+}
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.order-card h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+}
+
+.order-total {
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.order-detail {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.total-box {
+  background-color: var(--surface-alt);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+/* Footer */
+.app-footer {
+  background-color: var(--dark);
+  color: #d1d5db;
+  text-align: center;
+  padding: 22px 24px;
+  font-size: 13.5px;
+}
+
+@media (max-width: 860px) {
+  .details-card,
+  .two-col,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .details-info {
+    padding: 24px;
+  }
+}

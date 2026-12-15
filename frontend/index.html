@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gahez — Fast Fresh Food Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/landing.css" />
+  </head>
+  <body>
+    <button id="theme-toggle" class="theme-toggle-btn" type="button">
+      Dark Mode
+    </button>
+
+    <div class="page-frame">
+      <!-- Section 1: Hero & Overlay Navbar (y: 0 -> 792) -->
+      <header class="hero">
+        <nav class="navbar">
+          <a href="index.html" class="logo">GAHEZ</a>
+
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="meals.html">Menu</a></li>
+            <li><a href="#about">About us</a></li>
+            <li><a href="manage.html">Manage</a></li>
+            <li><a href="#areas">Location</a></li>
+          </ul>
+
+          <a href="orders.html" class="nav-btn">Order Now</a>
+        </nav>
+
+        <div class="hero-content">
+          <h1>Find Your Perfect Meal – Delivered Fresh, Anywhere</h1>
+          <p>
+            Discover Handpicked Meals That Combine Flavor, Speed, And
+            Unforgettable Taste.
+          </p>
+        </div>
+
+        <a href="#about" class="scroll-down" aria-label="Scroll down">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+      </header>
+
+      <!-- Section 2: About Us (y: 792 -> 1262) -->
+      <section id="about" class="about-section">
+        <div class="exp-badge">
+          <span class="exp-number">35</span>
+          <span class="exp-label">partner<br />kitchens</span>
+        </div>
+
+        <div class="about-heading">
+          <span class="eyebrow">About Us</span>
+          <h2>Who We Are: Crafting Fresh Meals, One Delivery At A Time</h2>
+        </div>
+
+        <p class="about-text">
+          At our core, we believe that every craving deserves a meal that feels
+          freshly cooked at home. With a passion for quality and fast delivery,
+          we carefully curate a selection of dishes from top local kitchens to
+          match every taste, from quick lunches to family feasts. Our commitment
+          is to provide not just food, but a destination where flavors come
+          alive, ensuring freshness, speed, and an exceptional dining experience
+          at every doorstep.
+        </p>
+      </section>
+
+      <!-- Section 3: Featured Meals Photo Grid (y: 1262 -> 1632) - Loaded from API -->
+      <section class="featured-section" aria-label="Featured Meals">
+        <div id="featured-grid" class="featured-grid">
+          <div class="loading-note">Loading featured meals...</div>
+        </div>
+      </section>
+
+      <!-- Section 4: Our Services (y: 1632 -> 2494) -->
+      <section id="services" class="services-section">
+        <div class="services-grid">
+          <div class="services-intro">
+            <span class="eyebrow">Our Services</span>
+            <h2>Experience Speed, Freshness, And Care</h2>
+          </div>
+
+          <div class="service-item">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 15"></polyline>
+            </svg>
+            <h3>Fast Delivery</h3>
+            <p>Hot meals dispatched straight from nearby kitchens to your door in under thirty minutes every day.</p>
+          </div>
+
+          <div class="service-item">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path>
+              <circle cx="12" cy="11" r="2"></circle>
+            </svg>
+            <h3>Live Tracking</h3>
+            <p>Follow your meal from kitchen preparation all the way to your doorstep with clear status updates.</p>
+          </div>
+
+          <div class="service-item">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.3 7.2 17.9l.9-5.4-3.9-3.8 5.4-.8z"></path>
+            </svg>
+            <h3>Fresh Quality</h3>
+            <p>Every partner restaurant prepares each dish to order using daily market produce and halal meats.</p>
+          </div>
+
+          <div class="service-item">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="4" y="6" width="16" height="12" rx="1"></rect>
+              <line x1="4" y1="10" x2="20" y2="10"></line>
+            </svg>
+            <h3>Hot Packaging</h3>
+            <p>Insulated thermal bags and tamper-proof seals keep every meal crisp, warm, and hygienic.</p>
+          </div>
+
+          <div class="service-item">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 12a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-2v-6h4"></path>
+              <path d="M4 13h4v6H6a2 2 0 0 1-2-2v-4z"></path>
+            </svg>
+            <h3>24/7 Support</h3>
+            <p>Our friendly Alexandria support crew is always ready to help with special requests or order edits.</p>
+          </div>
+
+          <div class="service-item">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M18 8h1a3 3 0 0 1 0 6h-1"></path>
+              <path d="M5 8h13v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8z"></path>
+            </svg>
+            <h3>Breakfast Box</h3>
+            <p>Start your morning right with freshly baked pastries, specialty coffee, and warm Egyptian trays.</p>
+          </div>
+
+          <div class="service-item">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 13h16a7 7 0 0 1-16 0z"></path>
+              <line x1="8" y1="8" x2="16" y2="8"></line>
+            </svg>
+            <h3>Healthy Bowls</h3>
+            <p>Balanced high-protein salads, grilled chicken bowls, and fresh smoothies crafted for busy days.</p>
+          </div>
+
+          <div class="service-item">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path>
+              <circle cx="10" cy="7" r="4"></circle>
+              <path d="M21 21v-2a4 4 0 0 0-3-3.87"></path>
+            </svg>
+            <h3>Group Orders</h3>
+            <p>Order together for university study sessions, family gatherings, or office lunches in one checkout.</p>
+          </div>
+
+          <div class="service-item">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="7" cy="17" r="2.5"></circle>
+              <circle cx="17" cy="17" r="2.5"></circle>
+              <path d="M5 17H3v-5l4-3h6l3 3h3v5h-2"></path>
+            </svg>
+            <h3>Express Rider</h3>
+            <p>Dedicated riders stationed in every district ensure minimum wait times even during peak dinner hours.</p>
+          </div>
+
+          <div class="service-item">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+            <h3>Safe Payment</h3>
+            <p>Pay conveniently with cash on delivery or instant digital wallets with zero hidden service fees.</p>
+          </div>
+
+          <div class="service-item">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M6 3v18"></path>
+              <path d="M10 3v6a2 2 0 0 1-4 0V3"></path>
+              <path d="M18 3v18"></path>
+              <path d="M15 3v7h3"></path>
+            </svg>
+            <h3>Chef Specials</h3>
+            <p>Explore rotating signature dishes prepared exclusively for Gahez members by top local chefs.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Why Choose Us / FAQ (y: 2494 -> 2932) -->
+      <section class="why-section">
+        <div class="why-photo-wrap">
+          <img src="images/why-us.jpg" alt="Gahez Signature Feast" />
+          <svg class="laurel-badge" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M18 46c-8-7-10-20-3-30m31 30c8-7 10-20 3-30" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="32,16 35.8,24 44.5,25.2 38.2,31.3 39.7,40 32,35.9 24.3,40 25.8,31.3 19.5,25.2 28.2,24" fill="#ffffff"/>
+          </svg>
+        </div>
+
+        <div class="why-content">
+          <span class="eyebrow">Why Choose Us</span>
+          <h2>Unmatched Quality, Trust, And Taste</h2>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <button class="faq-question" type="button">
+                <span>How fast is Gahez delivery?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="faq-answer">
+                Most orders arrive within 20 to 30 minutes thanks to our local partner kitchens across Alexandria.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button">
+                <span>Are meals delivered hot and sealed?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="faq-answer">
+                Yes, every meal is packed in tamper-evident containers and carried inside heated thermal bags.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question" type="button">
+                <span>Can I customize my order notes?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="faq-answer">
+                Absolutely! You can add extra sauces, remove ingredients, or leave delivery instructions right in the order form.
+              </div>
+            </div>
+
+            <div class="faq-item open">
+              <button class="faq-question" type="button">
+                <span>How can I order?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="faq-answer">
+                Ordering is easy through our website. Simply browse our menu, pick your favorite meal, and complete your delivery order in seconds.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Testimonials (y: 2932 -> 3515) -->
+      <section class="testimonials-section">
+        <div class="testimonials-header">
+          <div>
+            <span class="eyebrow">Testimonials</span>
+            <h2>What Our Customers Say</h2>
+          </div>
+
+          <div class="slider-arrows">
+            <button id="prev-review" class="arrow-btn" type="button" aria-label="Previous review">&larr;</button>
+            <button id="next-review" class="arrow-btn" type="button" aria-label="Next review">&rarr;</button>
+          </div>
+        </div>
+
+        <div id="testimonials-grid" class="testimonials-grid"></div>
+
+        <div class="pagination-dots">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot active"></span>
+          <span class="dot"></span>
+        </div>
+      </section>
+
+      <!-- Section 7: Service Areas (y: 3515 -> 4450) -->
+      <section id="areas" class="areas-section">
+        <div class="areas-header">
+          <span class="eyebrow">Service Areas</span>
+          <h2>Explore Our Extensive Delivery Offerings</h2>
+          <p>
+            Explore our range of delivery zones crafted to bring fresh meals to
+            your neighborhood. From downtown kitchens to coastal neighborhoods,
+            we deliver hot dishes quickly with every order.
+          </p>
+        </div>
+
+        <div class="areas-showcase">
+          <div class="area-line"></div>
+          <div class="area-indicator"></div>
+
+          <img class="area-peek-left" src="images/area-left.jpg" alt="Alexandria Coast" />
+          <img class="area-main-photo" src="images/area-main.jpg" alt="Gahez Alexandria Dining Hub" />
+          <img class="area-peek-right" src="images/area-right.jpg" alt="Partner Kitchen" />
+
+          <div class="area-city-title">Alexandria</div>
+          <div class="area-find-label">Find<br />Your Location</div>
+        </div>
+      </section>
+
+      <!-- Section 8: Pre-Footer CTA Banner (y: 4450 -> 4622) -->
+      <section class="cta-banner">
+        <p>
+          Discover your ideal meal effortlessly—browse our curated menu<br />
+          and enjoy fast fresh delivery right to your door.
+        </p>
+        <a href="orders.html" class="cta-btn">Order Now Today for fast fresh delivery</a>
+      </section>
+
+      <!-- Section 9: Footer (y: 4622 -> 4888) -->
+      <footer class="site-footer">
+        <div class="footer-top">
+          <a href="index.html" class="footer-logo">GAHEZ</a>
+
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="meals.html">Menu</a></li>
+            <li><a href="#about">About Us</a></li>
+          </ul>
+
+          <ul class="footer-list">
+            <li><a href="orders.html">Order Now</a></li>
+            <li><a href="manage.html">Manage Menu</a></li>
+            <li><a href="#areas">Locations</a></li>
+          </ul>
+
+          <div class="footer-contact">
+            <h4>Contact Info</h4>
+            <p>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L9 10.7a16 16 0 0 0 4.3 4.3l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/>
+              </svg>
+              03 570 0557
+            </p>
+            <p>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/>
+                <circle cx="12" cy="11" r="2"/>
+              </svg>
+              Alexandria, Egypt
+            </p>
+          </div>
+
+          <ul class="footer-list">
+            <li>orders@gahez.eg</li>
+            <li>support@gahez.eg</li>
+            <li>partners@gahez.eg</li>
+          </ul>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 Gahez Food Delivery. All Rights Reserved.</span>
+          <div class="social-links">
+            <a class="social-circle" href="#about" aria-label="LinkedIn">in</a>
+            <a class="social-circle" href="#services" aria-label="Instagram">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+              </svg>
+            </a>
+            <a class="social-circle" href="#areas" aria-label="Facebook">f</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/landing.js"></script>
+  </body>
+</html>
