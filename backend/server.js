@@ -23,6 +23,9 @@ function isValidId(id) {
   return mongoose.Types.ObjectId.isValid(id);
 }
 
+// Egyptian mobile number: 11 digits starting with 010, 011, 012, or 015
+const EGYPT_PHONE_REGEX = /^01[0125]\d{8}$/;
+
 // =====================================
 // MEALS ROUTES (Main Collection)
 // =====================================
@@ -149,25 +152,60 @@ app.get("/api/orders", async (req, res) => {
   }
 });
 
-// POST /api/orders - Create a new order
+// POST /api/orders - Create a new cart order
 app.post("/api/orders", async (req, res) => {
   try {
-    const { customerName, phone, address, mealName, quantity, totalPrice, notes } = req.body;
+    const { customerName, phone, address, items, notes } = req.body;
 
-    if (!customerName || !phone || !address || !mealName || !quantity || totalPrice === undefined) {
+    if (!customerName || !phone || !address) {
       return res.status(400).json({
-        message: "Please provide customerName, phone, address, mealName, quantity, and totalPrice",
+        message: "Please provide your name, phone number, and delivery address",
       });
     }
 
+    const cleanPhone = String(phone).trim();
+    if (!EGYPT_PHONE_REGEX.test(cleanPhone)) {
+      return res.status(400).json({
+        message:
+          "Invalid phone number. Please enter an 11-digit Egyptian mobile number starting with 010, 011, 012, or 015",
+      });
+    }
+
+    if (!Array.isArray(items) || items.length === 0) {
+      return res.status(400).json({
+        message: "Your cart is empty. Please add at least one meal",
+      });
+    }
+
+    const cleanItems = items.map((item) => ({
+      mealName: String(item.mealName || "").trim(),
+      price: Number(item.price),
+      quantity: Number(item.quantity),
+    }));
+
+    const hasInvalidItem = cleanItems.some(
+      (i) =>
+        !i.mealName ||
+        Number.isNaN(i.price) ||
+        i.price < 0 ||
+        Number.isNaN(i.quantity) ||
+        i.quantity < 1
+    );
+    if (hasInvalidItem) {
+      return res.status(400).json({
+        message: "Each cart item must have a valid meal, price, and quantity",
+      });
+    }
+
+    const totalPrice = cleanItems.reduce((sum, i) => sum + i.price * i.quantity, 0);
+
     const newOrder = await Order.create({
-      customerName,
-      phone,
-      address,
-      mealName,
-      quantity: Number(quantity),
-      totalPrice: Number(totalPrice),
-      notes: notes || "",
+      customerName: customerName.trim(),
+      phone: cleanPhone,
+      address: address.trim(),
+      items: cleanItems,
+      totalPrice,
+      notes: (notes || "").trim(),
     });
 
     res.status(201).json(newOrder);

@@ -16,31 +16,33 @@ async function seedDatabase() {
     const insertedMeals = await Meal.insertMany(meals);
     console.log(`Seeded ${insertedMeals.length} meals successfully.`);
 
-    // Seed sample orders only if none exist yet
-    const orderCount = await Order.countDocuments();
-    if (orderCount === 0) {
-      await Order.insertMany([
-        {
-          customerName: "Karim Hassan",
-          phone: "01012345678",
-          address: "14 Fouad Street, Downtown, Alexandria",
-          mealName: "Classic Smash Burger",
-          quantity: 2,
-          totalPrice: 370,
-          notes: "Extra cheddar sauce on the side",
-        },
-        {
-          customerName: "Yasmine Tarek",
-          phone: "01298765432",
-          address: "28 Stanley Corniche, Alexandria",
-          mealName: "Wood-Fired Margherita",
-          quantity: 1,
-          totalPrice: 210,
-          notes: "Please ring the doorbell",
-        },
-      ]);
-      console.log("Seeded 2 sample orders.");
-    }
+    // Seed sample orders with multi-item cart structure
+    await Order.deleteMany({});
+    await Order.insertMany([
+      {
+        customerName: "Karim Hassan",
+        phone: "01012345678",
+        address: "14 Fouad Street, Downtown, Alexandria",
+        items: [
+          { mealName: "Classic Smash Burger", price: 185, quantity: 2 },
+          { mealName: "Lotus Biscoff Cheesecake", price: 120, quantity: 1 },
+        ],
+        totalPrice: 490,
+        notes: "Extra cheddar sauce on the side",
+      },
+      {
+        customerName: "Yasmine Tarek",
+        phone: "01298765432",
+        address: "28 Stanley Corniche, Alexandria",
+        items: [
+          { mealName: "Wood-Fired Margherita", price: 210, quantity: 1 },
+          { mealName: "Creamy Chicken Alfredo", price: 195, quantity: 1 },
+        ],
+        totalPrice: 405,
+        notes: "Please ring the doorbell",
+      },
+    ]);
+    console.log("Seeded 2 sample orders.");
 
     await mongoose.connection.close();
     console.log("Database seeding complete.");

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Order Food — Gahez Food Delivery</title>
+    <title>Cart &amp; Orders — Gahez Food Delivery</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,7 +20,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="meals.html">Menu</a></li>
           <li><a href="manage.html">Manage</a></li>
-          <li><a href="orders.html" class="active">Orders</a></li>
+          <li><a href="orders.html" class="active">Cart <span id="cart-count" class="cart-badge"></span></a></li>
         </ul>
         <div class="header-actions">
           <button id="theme-toggle" class="btn btn-theme" type="button">Dark Mode</button>
@@ -32,25 +32,55 @@
     <main class="container">
       <div class="page-header">
         <span class="eyebrow">Fast Delivery</span>
-        <h1>Place a Delivery Order</h1>
-        <p>Choose your meal and enter your delivery details. Orders are saved directly to MongoDB.</p>
+        <h1>Your Cart &amp; Checkout</h1>
+        <p>Add as many meals as you want to your cart, enter your details once, and confirm your order.</p>
       </div>
 
       <div id="order-status" class="status-msg"></div>
 
       <div class="two-col">
-        <!-- Left: Create Order Form -->
+        <!-- Left: Cart + Delivery Checkout Form -->
         <section class="panel">
-          <h2>New Order</h2>
-          <form id="order-form">
+          <h2>1. Your Cart</h2>
+
+          <div class="cart-picker">
+            <select id="mealSelect" aria-label="Select meal">
+              <option value="">Loading meals...</option>
+            </select>
+            <input id="addQty" type="number" min="1" value="1" aria-label="Quantity" />
+            <button id="add-to-cart-btn" class="btn btn-primary btn-sm" type="button">+ Add</button>
+          </div>
+
+          <div id="cart-items" class="cart-items"></div>
+
+          <div class="total-box">
+            <span>Cart Total</span>
+            <span id="total-display">0 EGP</span>
+          </div>
+
+          <hr class="divider" />
+
+          <h2>2. Delivery Details (Once)</h2>
+          <form id="order-form" novalidate>
             <div class="form-group">
               <label for="customerName">Your Name *</label>
               <input id="customerName" type="text" placeholder="e.g. Amr Mohamed" required />
             </div>
 
             <div class="form-group">
-              <label for="phone">Phone Number *</label>
-              <input id="phone" type="tel" placeholder="e.g. 01012345678" required />
+              <label for="phone">Egyptian Mobile Number *</label>
+              <input
+                id="phone"
+                type="tel"
+                inputmode="numeric"
+                maxlength="11"
+                placeholder="e.g. 01012345678"
+                required
+              />
+              <span class="field-hint">11 digits starting with 010, 011, 012, or 015</span>
+              <span id="phone-error" class="field-error">
+                Please enter a valid Egyptian mobile number (010, 011, 012, or 015 + 8 digits).
+              </span>
             </div>
 
             <div class="form-group">
@@ -59,29 +89,12 @@
             </div>
 
             <div class="form-group">
-              <label for="mealSelect">Select Meal *</label>
-              <select id="mealSelect" required>
-                <option value="">Loading meals...</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="quantity">Quantity *</label>
-              <input id="quantity" type="number" min="1" value="1" required />
-            </div>
-
-            <div class="total-box">
-              <span>Total Price</span>
-              <span id="total-display">0 EGP</span>
-            </div>
-
-            <div class="form-group">
               <label for="notes">Order Notes (Optional)</label>
               <textarea id="notes" placeholder="Extra sauce, no onions, ring the bell..."></textarea>
             </div>
 
             <button class="btn btn-primary" type="submit" style="width: 100%">
-              Confirm Delivery Order
+              Confirm Cart Order
             </button>
           </form>
         </section>

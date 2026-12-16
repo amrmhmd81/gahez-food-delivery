@@ -114,7 +114,7 @@ Open your browser and visit:
 | Method | Endpoint | Description |
 | --- | --- | --- |
 | `GET` | `/api/orders` | Get all customer delivery orders (newest first) |
-| `POST` | `/api/orders` | Create a new customer delivery order (`201` created, `400` missing fields) |
+| `POST` | `/api/orders` | Create a new multi-item cart order with Egyptian mobile validation (`010/011/012/015`, 11 digits) (`201` created, `400` invalid phone / empty cart / missing fields) |
 
 ---
 
@@ -135,5 +135,5 @@ Open your browser and visit:
 ### Manage Menu (Add / Edit / Delete)
 ![Manage Page](screenshots/manage.png)
 
-### Place & View Delivery Orders
+### Cart &amp; Delivery Orders (Multi-Item Cart + Egyptian Phone Validation)
 ![Orders Page](screenshots/orders.png)

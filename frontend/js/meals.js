@@ -1,6 +1,19 @@
 const mealsGrid = document.getElementById("meals-grid");
 const filterButtons = document.querySelectorAll(".filter-btn");
 
+let currentMeals = [];
+
+window.handleAddFromMenu = function (index, btn) {
+  const meal = currentMeals[index];
+  if (!meal) return;
+
+  addToCart(meal.name, meal.price, 1);
+  btn.textContent = "Added ✓";
+  setTimeout(() => {
+    btn.textContent = "Add to Cart";
+  }, 900);
+};
+
 async function loadMeals(category = "All") {
   mealsGrid.innerHTML = "<p>Loading meals...</p>";
 
@@ -11,16 +24,16 @@ async function loadMeals(category = "All") {
         : `${API_URL}/meals?category=${encodeURIComponent(category)}`;
 
     const response = await fetch(url);
-    const meals = await response.json();
+    currentMeals = await response.json();
 
-    if (!Array.isArray(meals) || meals.length === 0) {
+    if (!Array.isArray(currentMeals) || currentMeals.length === 0) {
       mealsGrid.innerHTML = "<p>No meals found in this category.</p>";
       return;
     }
 
-    mealsGrid.innerHTML = meals
+    mealsGrid.innerHTML = currentMeals
       .map(
-        (meal) => `
+        (meal, index) => `
         <article class="meal-card">
           <img src="${meal.image}" alt="${meal.name}" />
           <div class="meal-card-body">
@@ -33,7 +46,9 @@ async function loadMeals(category = "All") {
             <div class="meal-price">${meal.price} EGP</div>
             <div class="card-actions">
               <a href="meal.html?id=${meal._id}" class="btn btn-outline btn-sm">Details</a>
-              <a href="orders.html?meal=${encodeURIComponent(meal.name)}" class="btn btn-primary btn-sm">Order</a>
+              <button class="btn btn-primary btn-sm" type="button" onclick="handleAddFromMenu(${index}, this)">
+                Add to Cart
+              </button>
             </div>
           </div>
         </article>

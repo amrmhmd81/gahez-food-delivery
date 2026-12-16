@@ -35,12 +35,21 @@ async function loadMealDetails() {
           <p class="details-desc">${data.description}</p>
           <div class="details-price">${data.price} EGP</div>
           <div class="form-actions">
-            <a href="orders.html?meal=${encodeURIComponent(data.name)}" class="btn btn-primary">Order This Meal</a>
-            <a href="manage.html" class="btn btn-outline">Edit in Manage</a>
+            <button id="detail-add-btn" class="btn btn-primary" type="button">Add to Cart</button>
+            <a href="orders.html" class="btn btn-outline">Go to Cart</a>
           </div>
         </div>
       </section>
     `;
+
+    const addBtn = document.getElementById("detail-add-btn");
+    addBtn.addEventListener("click", () => {
+      addToCart(data.name, data.price, 1);
+      addBtn.textContent = "Added to Cart ✓";
+      setTimeout(() => {
+        addBtn.textContent = "Add to Cart";
+      }, 1000);
+    });
   } catch (err) {
     container.innerHTML =
       '<div class="panel"><p>Could not load meal details. Make sure the backend server is running.</p></div>';
