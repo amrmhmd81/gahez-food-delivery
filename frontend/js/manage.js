@@ -50,6 +50,8 @@ async function loadMealsTable() {
       )
       .join("");
   } catch (err) {
+    tableBody.innerHTML =
+      '<tr><td colspan="6">Could not connect to backend API. Make sure the server is running.</td></tr>';
     showMessage("Could not connect to backend API.", "error");
   }
 }
@@ -136,5 +138,3 @@ mealForm.addEventListener("submit", async (e) => {
 
 cancelBtn.addEventListener("click", resetForm);
 document.addEventListener("DOMContentLoaded", loadMealsTable);
-
-# this is the code
